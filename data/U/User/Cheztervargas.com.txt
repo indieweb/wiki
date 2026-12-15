@@ -6,47 +6,41 @@ https://indieweb.org/User%3ACheztervargas.com
 |url = https://cheztervargas.com
 |photo_url = https://cheztervargas.com/assets/face.jpg
 |pronouns = he/him/his
-|summary = Chezter is a Biomedical Engineer, Homelabber, Gamer, and a little bit too self-aware.
+|summary = Chezter is a biomedical engineer, decentralist, selfhoster, self-proclaimed vocalist, and someone aware of the fact.
 |city = Wellington
-|state =
 |country = New Zealand
 |elsewhere = 
-|contact = https://cheztervargas.com/portfolio.html#contact
+|contact = https://cheztervargas.com/contact
 |chatname = lecaseus
 }}
 </div>
-My website, [https://cheztervargas.com cheztervargas.com], is a [[Hugo]] site with a hand-written C++ backend I like to call Lorekeeper, [[self-hosting|self-hosted]] on a laptop at home behind a [[Cloudflare]] tunnel. I left the [[silo|silos]] to run it, and I write everything on it myself.
 
-== Site ==
-* '''Static side:''' [[Hugo]] with hand-written HTML, CSS and JS, no framework. The layout is a terminal-style dashboard with a CRT overlay, a live ECG strip in the footer and a light/dark toggle. The theme choice lives in localStorage and nothing is sent to the server.
-* '''Dynamic side:''' Lorekeeper, a single-file C++ backend, plus a small publish script. It uses three [[SQLite]] databases, one each for messages, webmentions and reactions.
-* '''Offline page:''' since the server is a laptop, a [[Cloudflare]] Worker serves a fully self-contained offline page when the origin is down or returns a 5xx.
-* '''Admin routes''' are gated per path with [[Caddy]] basic auth, and [[CrowdSec]] runs alongside the origin.
-* '''Analytics:''' self-hosted [[Umami]], no cookies, no persistent visitor ID.
+Well met, dear friend. '''''Ako si'' Chezter'''. I joined the IndieWeb back in June of 2026 after finding it by pure happenstance as I was exploring different webrings to join. My personal website [https://cheztervargas.com chezterargas.com] is a digital petri dish of experiments where I try to recreate the parts of social [[silos]] that I loved the most.
 
-== IndieWeb features ==
-* [[POSSE]]: notes are published on my site first and syndicated elsewhere later.
-* [[Notes]] come in four kinds ([[like]], [[bookmark]], [[reply]] and quote) with the matching microformats classes (<code>u-like-of</code>, <code>u-bookmark-of</code>, <code>u-in-reply-to</code>, <code>u-repost-of</code>).
-* [[webmention]]: I receive them at <code>/api/webmention</code>. The server fetches the source page to check it really links to me, stores the author's public h-card details and a 280 character excerpt, and shows nothing until I approve it.
-* [[Comments]]: approved comments and approved webmentions are merged into one list under each post and note, sorted by date.
-* [[Guestbook]]: shares the same moderation queue as comments. I review each entry and can add a reply that appears under it. A rate limit of five submissions an hour is counted across the guestbook and all comments together, using a hashed IP.
-* [[Reactions]]: a heart button on posts. The IP is hashed and only the hash is kept, to stop duplicate reactions. Every post starts with one heart from me by default.
-* [[h-entry]], [[h-card]] and [[rel-me]] markup on posts, notes and the homepage.
-* [[RSS]]: one feed at <code>/feed.xml</code> covering both posts and notes. (Might separate later if readers complain to me via email or elsewhere ;^^)
-* [[Privacy policy]]: a GDPR-style policy at [https://cheztervargas.com/privacy.html /privacy.html] that lists every category of data stored, the legal basis and the retention.
-* [[webring]]s: IndieWeb, Literring, Star Wars, Hotline, No AI, Webmaster, JournalRing and *nixRing.
+== +++ Website +++ ==
+* '''Static side:''' Most of my site is pre-built with [[Hugo]] on a repository on my PC. The public/ directory is then pushed to my home server to be served by Caddy through Cloudflare Tunnels. The current layout is a terminal-style dashboard with a CRT overlay, a live ECG strip in the footer and a minimalism toggle.
+* '''Dynamic side:''' I built [https://github.com/lecaseus/lorekeeper lorekeeper], a C++ HTTP server, to handle dynamic features for me that a static site generator couldn't. This includes reactions, comments, guestbook entries, and my webmention receiver. I also have a small publish script for my webmention sender and a frontmatter writer to make publishing blogs easier and faster for me.
+* '''Offline page:''' I have a [[Cloudflare]] Worker to serve a fully self-contained offline page when my home server is down or returns a 5xx.
 
-== Moderation ==
-Comments, guestbook entries, and webmentions all wait in a queue. A small CLI (<code>modqueue</code>) handles approving, rejecting and replying. A shell script sends me an email and an hourly desktop notification when something is pending, run from a systemd timer. Rejected comments are deleted straight away, and rejected webmentions are marked rejected instead.
+== +++ IndieWeb Thoughts +++ ==
+I think the indie web is neat! I haven't written much about it yet to warrant an opinion but I do believe it aligns with my principles to own my data, decentralise, and combat corporatism. Here is what I've written about the indie web so far, with the most recent at the top:
 
-== No AI ==
-Posts are human-written, and the site says so on the blog page. <code>robots.txt</code> disallows a long list of AI and scraper user agents and includes <code>Content-Usage: ai=n</code>, and there is an <code>ai.txt</code> with a blanket disallow. I am also in the [[No AI webring]].
+* [https://cheztervargas.com/blog/whatever-grows-in-my-digital-petri-dish/ Whatever Grows in My Digital Petri Dish]
+* [https://cheztervargas.com/blog/the-possebility-that-i-am-already-compromised/ The POSSE-bility That I Am Already Compromised] (Not Proud of this one)
+* [https://cheztervargas.com/blog/to-the-indieweb-with-love/ To the IndieWeb, With Love]
+* [https://cheztervargas.com/blog/readme/ README.md]
 
-== Writing ==
-* Blog posts about the homelab, books and film, and personal life, and many more.
-* Short notes in a micro-log feed, with a tag filter and infinite scroll.
+== +++ Blogging History +++ ==
+I started blogging back in 2024 with an unfortunately negative agenda, thinking I could earn quick cash through affiliate blogs, product promotions, and optimising keywords for search engine discoverability. However, after just two or three posts, I realised that ''that'' path wasn't for me because it all felt rather soulless and corporate.
 
-== Elsewhere ==
-* Site: https://cheztervargas.com
-* GitHub: https://github.com/LeCaseus (this site's source and my Linux dotfiles)
-* Email: records [at] cheztervargas [dot] com
+Fast-forward to 2026, and guess what? Major social media platforms have become just as soulless and corporate, with AI slop running rampant and everyone else seemingly too busy with aestheticism and matcha lattes to care. So I decided to build my personal website, restart my blog, and simply write what I want to write, because I enjoy it and want to keep myself sane from all that's going on out there.
+
+Now, I write mostly personal essays about my life, sometimes about technology, sometimes about social issues. I don't really know what I'm doing yet.
+
+== +++ Itches +++ ==
+These itches are staying for the long term because these are specific ones that I just don't think I'll be able to cross off anytime soon.
+* Figure out what blogging niche I want to be known for.
+* Thinking about using IndieAuth for comments and likes to help with spam but at the cost of only getting interactions from people with personal websites as well.
+* Learn how to implement microsub, micropub, and/or websub alongside my existing webmentions.
+* Make a separate blog site to have a more accessible design, maybe?
+* Add keyboard-only navigation (like a real terminal) for the whole desktop site.
